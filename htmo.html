@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VARRUT Minecraft Store</title>
+<style>
+html, body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  overflow-x: hidden;
+  height: 100%;
+  background: #000;
+  color: #fff;
+}
+canvas#bgCanvas {
+  position: fixed;
+  top:0;
+  left:0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+}
+.content {
+  position: relative;
+  z-index: 1;
+  padding-bottom: 100px;
+}
+header {
+  text-align: center;
+  padding: 2rem;
+  color: #ffd700;
+}
+header h1 { font-size: 2rem; }
+header h2 { font-size: 1.2rem; color: #00ffcc; }
+.store, .coins-section {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 1.5rem;
+  padding: 2rem;
+}
+.card {
+  background: rgba(30,30,30,0.8);
+  border-radius: 15px;
+  padding: 1.5rem;
+  text-align: center;
+  box-shadow: 0 0 10px rgba(255,255,255,0.1);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+.card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 5px 25px rgba(255,215,0,0.6);
+}
+.card h2 { margin:0.5rem 0; font-size:1.4rem; }
+.card p { margin:0.5rem 0; font-size:1rem; color:#ccc; }
+.card button {
+  background:#ffd700;
+  border:none;
+  padding:0.7rem 1.5rem;
+  border-radius:8px;
+  font-weight:bold;
+  cursor:pointer;
+  transition: background 0.3s;
+}
+.card button:hover { background:#e6c200; }
+.section-title { text-align:center; font-size:1.5rem; color:#00ffcc; margin-top:2rem; }
+.section-desc { text-align:center; font-size:1rem; color:#ccc; margin-bottom:1.5rem; max-width:700px; margin:auto; }
+.payment-note {
+  text-align:center;
+  font-size:1.5rem;
+  color:#ffd700;
+  background: rgba(30,30,30,0.8);
+  padding: 2rem 1rem;
+  margin-top:2rem;
+  font-weight:bold;
+  border-top:2px solid #00ffcc;
+  border-bottom:2px solid #00ffcc;
+}
+#cart {
+  position: fixed;
+  bottom: 20px;
+  right: 20px;
+  background: #ffd700;
+  color: #000;
+  padding: 1rem 1.5rem;
+  border-radius: 10px;
+  font-weight: bold;
+  cursor: pointer;
+  z-index: 2;
+}
+</style>
+</head>
+<body>
+
+<canvas id="bgCanvas"></canvas>
+
+<div class="content" id="mainContent">
+  <header>
+    <h1>💎 VARRUT Minecraft Store 💎</h1>
+    <h2>Get your ranks & coins below!</h2>
+  </header>
+
+  <!-- Ranks Section -->
+  <div class="store">
+    <div class="card"><h2>VIP</h2><p>$5</p><button onclick="addToCart('VIP',5)">Buy</button></div>
+    <div class="card"><h2>ELITE</h2><p>$8</p><button onclick="addToCart('ELITE',8)">Buy</button></div>
+    <div class="card"><h2>CUSTOM</h2><p>$12</p><button onclick="addToCart('CUSTOM',12)">Buy</button></div>
+    <div class="card"><h2>DIAMOND</h2><p>$15</p><button onclick="addToCart('DIAMOND',15)">Buy</button></div>
+    <div class="card"><h2>EMERALD</h2><p>$18</p><button onclick="addToCart('EMERALD',18)">Buy</button></div>
+  </div>
+  <div class="section-desc">Ranks give you special permissions, exclusive areas, and daily rewards!</div>
+
+  <!-- Coins Section -->
+  <h2 class="section-title">💰 Coins 💰</h2>
+  <div class="coins-section">
+    <div class="card"><h2>1000 Coins</h2><p>$2</p><button onclick="addToCart('1000 Coins',2)">Buy</button></div>
+    <div class="card"><h2>5000 Coins</h2><p>$4</p><button onclick="addToCart('5000 Coins',4)">Buy</button></div>
+    <div class="card"><h2>20000 Coins</h2><p>$6</p><button onclick="addToCart('20000 Coins',6)">Buy</button></div>
+    <div class="card"><h2>500000 Coins</h2><p>$10</p><button onclick="addToCart('500000 Coins',10)">Buy</button></div>
+    <div class="card"><h2>100000 Coins</h2><p>$15</p><button onclick="addToCart('100000 Coins',15)">Buy</button></div>
+  </div>
+  <div class="section-desc">Use coins to buy rare armors, swords, and exclusive items in-game!</div>
+
+  <!-- Armors Section -->
+  <h2 class="section-title">🛡️ Armors 🛡️</h2>
+  <div class="coins-section">
+    <div class="card"><h2>Armor Lv5</h2><p>$6</p><button onclick="addToCart('Armor Lv5',6)">Buy</button></div>
+    <div class="card"><h2>Armor Lv6</h2><p>$7</p><button onclick="addToCart('Armor Lv6',7)">Buy</button></div>
+    <div class="card"><h2>Armor Lv7</h2><p>$8</p><button onclick="addToCart('Armor Lv7',8)">Buy</button></div>
+    <div class="card"><h2>Armor Lv8</h2><p>$9</p><button onclick="addToCart('Armor Lv8',9)">Buy</button></div>
+    <div class="card"><h2>Armor Lv9</h2><p>$10</p><button onclick="addToCart('Armor Lv9',10)">Buy</button></div>
+    <div class="card"><h2>Armor Lv10</h2><p>$10</p><button onclick="addToCart('Armor Lv10',10)">Buy</button></div>
+  </div>
+  <div class="section-desc">Higher level armors give you more protection in the server!</div>
+
+  <!-- Swords Section -->
+  <h2 class="section-title">🗡️ Swords 🗡️</h2>
+  <div class="coins-section">
+    <div class="card"><h2>Sword Lv7</h2><p>$2</p><button onclick="addToCart('Sword Lv7',2)">Buy</button></div>
+    <div class="card"><h2>Sword Lv8</h2><p>$5</p><button onclick="addToCart('Sword Lv8',5)">Buy</button></div>
+    <div class="card"><h2>Sword Lv10</h2><p>$8</p><button onclick="addToCart('Sword Lv10',8)">Buy</button></div>
+  </div>
+  <div class="section-desc">Stronger swords increase your attack power!</div>
+
+  <div class="payment-note">⚠️ Checkout will redirect you to our Discord server ⚠️</div>
+</div>
+
+<div id="cart" onclick="checkout()">🛒 Checkout</div>
+
+<script>
+let cart = [];
+function addToCart(item, price){
+  cart.push({item, price});
+  alert(item+" added to cart!");
+}
+
+function checkout(){
+  if(cart.length===0){
+    alert("Your cart is empty!");
+    return;
+  }
+  window.location.href = "https://discord.gg/c5MEnwetrc";
+}
+
+// Background animation
+const canvas = document.getElementById("bgCanvas");
+const ctx = canvas.getContext("2d");
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let mouse = {x:0, y:0};
+document.addEventListener("mousemove", e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+
+let particles = [];
+for(let i=0;i<400;i++){
+  particles.push({x: Math.random()*canvas.width, y: Math.random()*canvas.height, vx:0, vy:0, r: 1+Math.random()*2});
+}
+
+function animate(){
+  ctx.fillStyle = "#000";
+  ctx.fillRect(0,0,canvas.width,canvas.height);
+
+  for(let i=0;i<particles.length;i++){
+    let p = particles[i];
+    let dx = mouse.x - p.x;
+    let dy = mouse.y - p.y;
+    let dist = Math.sqrt(dx*dx + dy*dy);
+    if(dist<120){
+      let angle = Math.atan2(dy,dx);
+      let force = (120-dist)/120;
+      p.vx -= Math.cos(angle)*force*0.6;
+      p.vy -= Math.sin(angle)*force*0.6;
+    }
+
+    p.vx *= 0.95;
+    p.vy *= 0.95;
+
+    p.x += p.vx;
+    p.y += p.vy;
+
+    if(p.x<0) p.x=canvas.width;
+    if(p.x>canvas.width) p.x=0;
+    if(p.y<0) p.y=canvas.height;
+    if(p.y>canvas.height) p.y=0;
+
+    ctx.beginPath();
+    ctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+    ctx.fillStyle = "#00ffcc";
+    ctx.fill();
+    ctx.closePath();
+  }
+
+  requestAnimationFrame(animate);
+}
+
+animate();
+
+window.addEventListener('resize', () => {
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>
